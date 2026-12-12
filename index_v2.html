@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BFL Burow – Kfz-Werkstatt, Landtechnik, Baumaschinen & Gartengeräte</title>
+  <meta name="description" content="BFL Burower Fahrzeug- und Landtechnik GmbH: Kfz-Meisterwerkstatt (alle Marken, HU Mo & Do), Landtechnik (John Deere), Baumaschinenverleih & SANY Verkauf, Kress Mähroboter, Schleiferei & Hydraulik-Sofortservice in 17089 Burow.">
+  <link rel="canonical" href="https://www.bfl-burow.de/">
+  <meta name="robots" content="index, follow">
+
+  <!-- Google Fonts: Kernige Maschinenbau-Typografie -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            steel: {
+              950: '#0D0F12',
+              900: '#14171B',
+              800: '#1E2329',
+              700: '#2B3139',
+              600: '#454E59',
+            },
+            stonebg: {
+              50: '#FAF9F6',
+              100: '#F3F1EB',
+              200: '#E6E3D9',
+              300: '#D4D0C3',
+            },
+            bflblue: {
+              600: '#0072B5',
+              700: '#005A91',
+            },
+            field: {
+              50: '#EFF8F2',
+              100: '#D8F0E0',
+              600: '#1E6B38',
+              700: '#16522A',
+              800: '#103D1F',
+            },
+            signal: {
+              400: '#FACC15',
+              500: '#EAB308',
+              600: '#CA8A04',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    .hazard-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #EAB308,
+        #EAB308 10px,
+        #14171B 10px,
+        #14171B 20px
+      );
+    }
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(20, 23, 27, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 23, 27, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+  </style>
+</head>
+<body class="bg-stonebg-100 text-steel-900 antialiased font-sans">
+
+  <!-- LIVE-STATUS-LEISTE (WERKSTATT-LEITSTAND) -->
+  <header class="bg-steel-950 text-stone-200 text-xs py-2 px-4 border-b border-steel-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1">
+        <!-- Dynamischer Öffnungsstatus -->
+        <span id="live-open-status" class="inline-flex items-center font-mono text-[11px] font-bold tracking-tight">
+          <span id="live-open-dot" class="w-2 h-2 rounded-full bg-emerald-400 mr-2"></span>
+          <span id="live-open-text">Mo–Fr 07:00–17:00 Uhr</span>
+        </span>
+        <span class="hidden md:inline text-steel-600">|</span>
+        <!-- Dynamischer nächster HU-Prüftag -->
+        <span class="hidden md:inline-flex items-center font-mono text-[11px] text-signal-400">
+          <i data-lucide="badge-check" class="w-3.5 h-3.5 mr-1.5"></i>
+          <span id="next-hu-text">HU / AU: Mo & Do nach Vereinbarung</span>
+        </span>
+        <span class="hidden xl:inline text-steel-600">|</span>
+        <span class="hidden xl:inline-flex items-center text-stone-400">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 mr-1 text-stone-500"></i> Seltzer Str. 4, 17089 Burow
+        </span>
+      </div>
+
+      <div class="flex items-center space-x-3 flex-shrink-0">
+        <a href="tel:03965257872" class="inline-flex items-center text-white hover:text-signal-400 font-mono font-bold transition">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 mr-1.5 text-signal-400"></i> 03965 257872
+        </a>
+        <a href="https://wa.me/491717235230" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-field-600 hover:bg-field-700 text-white px-3 py-1 rounded text-[11px] font-bold uppercase tracking-wider transition">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5 mr-1"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="bg-white border-b border-stonebg-300 sticky top-[37px] sm:top-[33px] z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-20 items-center gap-4">
+        <!-- Echtes BFL Logo + Wortmarke -->
+        <a href="#" class="flex items-center space-x-3 group flex-shrink-0">
+          <div class="w-12 h-12 rounded-md border border-stonebg-300 bg-white p-1 flex items-center justify-center shadow-sm group-hover:border-bflblue-600 transition">
+            <img src="images/bfl-logo.jpg" alt="BFL Burow Logo" class="max-w-full max-h-full object-contain">
+          </div>
+          <div class="whitespace-nowrap">
+            <span class="block font-display text-2xl font-extrabold uppercase tracking-tight text-steel-950 leading-none">BFL Burow</span>
+            <span class="text-[11px] font-mono text-steel-600 uppercase tracking-wider block mt-0.5">Kfz · Landtechnik · Baumaschinen</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-xs font-bold uppercase tracking-wider text-steel-700 whitespace-nowrap">
+          <a href="#angebote" class="hover:text-bflblue-600 transition py-1 flex items-center">
+            <span class="w-1.5 h-1.5 bg-signal-500 rounded-full mr-1.5"></span>Angebote
+          </a>
+          <a href="#kfz-werkstatt" class="hover:text-bflblue-600 transition py-1">Kfz-Werkstatt</a>
+          <a href="#landtechnik" class="hover:text-bflblue-600 transition py-1">Landtechnik</a>
+          <a href="#bagger-verleih" class="hover:text-bflblue-600 transition py-1">Baumaschinen</a>
+          <a href="#gartengeraete" class="hover:text-bflblue-600 transition py-1">Gartentechnik</a>
+          <a href="#services" class="hover:text-bflblue-600 transition py-1">Schleiferei & Hydraulik</a>
+          <a href="#kontakt" class="hover:text-bflblue-600 transition py-1">Kontakt</a>
+        </div>
+
+        <!-- CTA & Mobile Toggle -->
+        <div class="flex items-center space-x-2.5 flex-shrink-0">
+          <a href="tel:03965257872" class="hidden sm:inline-flex items-center bg-steel-950 hover:bg-steel-800 text-white px-4 py-2.5 rounded-md text-xs font-bold uppercase tracking-wider transition">
+            <i data-lucide="phone" class="w-3.5 h-3.5 mr-2 text-signal-400"></i> Anrufen
+          </a>
+          <a href="tel:03965257872" aria-label="BFL Burow anrufen" class="lg:hidden p-2.5 rounded-md bg-field-600 hover:bg-field-700 text-white transition">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-2.5 rounded-md border border-stonebg-300 bg-stonebg-50 hover:bg-stonebg-200 text-steel-950 transition">
+            <span id="mobile-menu-icon-open" class="block"><i data-lucide="menu" class="w-5 h-5"></i></span>
+            <span id="mobile-menu-icon-close" class="hidden"><i data-lucide="x" class="w-5 h-5"></i></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-stonebg-200 py-4 space-y-1">
+        <a href="#angebote" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-bold text-steel-900 hover:bg-stonebg-100">
+          <span>01 · Aktuelle Angebote (SANY · Kettensägen · Kress)</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400"></i>
+        </a>
+        <a href="#kfz-werkstatt" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-bold text-steel-900 hover:bg-stonebg-100">
+          <span>02 · Kfz-Meisterwerkstatt & HU (Mo/Do)</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400"></i>
+        </a>
+        <a href="#landtechnik" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-bold text-steel-900 hover:bg-stonebg-100">
+          <span>03 · Landtechnik & John Deere</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400"></i>
+        </a>
+        <a href="#bagger-verleih" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-bold text-steel-900 hover:bg-stonebg-100">
+          <span>04 · Baumaschinen, SANY & Mietpark</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400"></i>
+        </a>
+        <a href="#gartengeraete" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-bold text-steel-900 hover:bg-stonebg-100">
+          <span>05 · Gartentechnik (Kress · Solo · Herkules)</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400"></i>
+        </a>
+        <a href="#services" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-bold text-steel-900 hover:bg-stonebg-100">
+          <span>06 · Schleiferei & Hydraulik-Sofortdienst</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400"></i>
+        </a>
+        <a href="#kontakt" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-bold text-steel-900 hover:bg-stonebg-100">
+          <span>07 · Kontakt & Anfahrt</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO: ECHTES BETRIEBSGELÄNDE + SCHNELL-LEITSTAND -->
+  <section class="relative bg-steel-950 text-white overflow-hidden">
+    <!-- Echtes BFL Werkstatt-Foto im Hintergrund -->
+    <div class="absolute inset-0">
+      <img src="images/bfl-werkstatt.jpg" alt="BFL Burow Betriebsgelände und John Deere Traktoren" class="w-full h-full object-cover object-center opacity-45">
+      <div class="absolute inset-0 bg-gradient-to-r from-steel-950 via-steel-950/90 to-steel-950/65"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-steel-950 via-transparent to-steel-950/40"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-14 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Linke Spalte: Klare Positionierung -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center space-x-2.5 bg-steel-900/90 border border-steel-700 px-3.5 py-1.5 rounded text-xs font-mono uppercase tracking-wider text-stone-200">
+            <span class="w-2 h-2 bg-signal-400 rounded-full"></span>
+            <span>Meisterbetrieb an der B96 · 17089 Burow</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight leading-[0.95]">
+            Technik, die läuft.<br>
+            <span class="text-signal-400">Werkstatt, die anpackt.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-200 max-w-2xl leading-relaxed">
+            <strong>BFL Burower Fahrzeug- und Landtechnik GmbH:</strong> Ihre Kfz-Meisterwerkstatt für alle Marken, John Deere Landtechnik-Service mit Ernte-Notdienst, SANY Baumaschinen-Verkauf & Mietpark sowie Fachhandel für Kress, Solo & Herkules – ehrlich geführt von <strong>Otto Günther & Werkstattleiter Markus Klein</strong>.
+          </p>
+
+          <!-- Harte Fakten / Kennzahlen-Leiste -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/15">
+            <div>
+              <span class="block font-display text-2xl font-bold text-signal-400">MO & DO</span>
+              <span class="text-[11px] font-mono uppercase text-stone-300">HU & AU im Haus</span>
+            </div>
+            <div>
+              <span class="block font-display text-2xl font-bold text-white">24 / 7</span>
+              <span class="text-[11px] font-mono uppercase text-stone-300">Ernte-Notdienst</span>
+            </div>
+            <div>
+              <span class="block font-display text-2xl font-bold text-white">1,8 t – 2,6 t</span>
+              <span class="text-[11px] font-mono uppercase text-stone-300">Minibagger-Miete</span>
+            </div>
+            <div>
+              <span class="block font-display text-2xl font-bold text-emerald-400">SOFORT</span>
+              <span class="text-[11px] font-mono uppercase text-stone-300">Hydraulik & Schliff</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rechte Spalte: Werkstatt-Schnell-Leitstand -->
+        <div class="lg:col-span-5">
+          <div class="bg-stonebg-50 text-steel-950 rounded-lg shadow-2xl border-t-4 border-signal-500 overflow-hidden">
+            <div class="bg-steel-900 text-white px-6 py-4 flex items-center justify-between">
+              <div>
+                <span class="block font-mono text-[10px] uppercase tracking-widest text-signal-400">Direktkontakt · Ohne Warteschleife</span>
+                <h2 class="font-display text-2xl font-bold uppercase tracking-tight">Was können wir für Sie tun?</h2>
+              </div>
+              <i data-lucide="wrench" class="w-6 h-6 text-signal-400 flex-shrink-0"></i>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <div>
+                <label for="inquiry-topic" class="block font-mono text-[11px] font-bold uppercase text-steel-600 mb-1.5">1. Anliegen wählen</label>
+                <select id="inquiry-topic" class="w-full bg-white border border-stonebg-300 rounded-md px-3.5 py-2.5 text-sm font-medium text-steel-950 focus:ring-2 focus:ring-bflblue-600 focus:border-bflblue-600 focus:outline-none">
+                  <option>Pkw-Reparatur / Inspektion / HU & AU (Mo & Do)</option>
+                  <option>Achsvermessung / Unfallservice / Anhängerreparatur</option>
+                  <option>Landtechnik / John Deere Service & Ersatzteile</option>
+                  <option>Baggerarbeiten (mit Fahrer) & Mietpark (1,8 t / 2,6 t)</option>
+                  <option>SANY Baumaschinen-Kauf & Radlader SW 405</option>
+                  <option>Gartengeräte & Kettensägen (Kress, Solo, Herkules)</option>
+                  <option>Schleiferei (Messer, Scheren, Ketten) & Hydraulik</option>
+                  <option>Reifenservice inkl. Einlagerung (Pkw, Transporter, Agrar)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inquiry-name" class="block font-mono text-[11px] font-bold uppercase text-steel-600 mb-1.5">2. Name / Rückrufnummer (optional)</label>
+                <input id="inquiry-name" type="text" placeholder="z. B. Familie Meier, 0170 1234567" class="w-full bg-white border border-stonebg-300 rounded-md px-3.5 py-2.5 text-sm text-steel-950 focus:ring-2 focus:ring-bflblue-600 focus:border-bflblue-600 focus:outline-none">
+                <p class="mt-1.5 text-[11px] text-steel-600">Wird automatisch in Ihre WhatsApp-Nachricht übernommen.</p>
+              </div>
+
+              <div class="pt-1 space-y-2.5">
+                <a id="inquiry-whatsapp-btn" href="https://wa.me/491717235230" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center bg-field-600 hover:bg-field-700 text-white font-bold py-3.5 rounded-md transition text-sm shadow-sm">
+                  <i data-lucide="message-circle" class="w-4 h-4 mr-2"></i> Anfrage per WhatsApp senden
+                </a>
+                <a href="tel:03965257872" class="w-full flex items-center justify-center bg-steel-950 hover:bg-steel-800 text-white font-bold py-3 rounded-md transition text-sm">
+                  <i data-lucide="phone-forwarded" class="w-4 h-4 mr-2 text-signal-400"></i> Direkt anrufen: 03965 257872
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- Feiner Warnstreifen als Industrial-Signatur -->
+    <div class="h-1.5 hazard-stripe"></div>
+  </section>
+
+  <!-- KUNDENPROBLEM-EINSTIEG (ASYMMETRISCHES BENTO-GRID) -->
+  <section class="py-12 bg-stonebg-100 border-b border-stonebg-300 blueprint-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-bflblue-600">Direkteinstieg</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-steel-950">Wobei brauchen Sie heute Hilfe?</h2>
+        </div>
+        <span class="text-xs font-mono text-steel-600">Tippen Sie einfach auf Ihren Bereich ↓</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <!-- Karte 1: Kfz & Anhänger (breit) -->
+        <a href="#kfz-werkstatt" class="md:col-span-7 group relative rounded-lg overflow-hidden min-h-[210px] flex items-end bg-steel-900 border border-stonebg-300 shadow-sm">
+          <img src="images/service-diagnose.jpg" alt="Kfz-Meisterwerkstatt und Diagnose" class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-steel-950 via-steel-950/60 to-transparent"></div>
+          <div class="relative z-10 p-6 w-full flex items-end justify-between gap-4">
+            <div>
+              <span class="inline-block font-mono text-[10px] uppercase tracking-wider bg-bflblue-600 text-white px-2 py-0.5 rounded mb-2">Kfz & Anhänger</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white leading-tight">Auto streikt, HU fällig oder Reifenwechsel?</h3>
+              <p class="text-xs text-stone-300 mt-1">Inspektion · Diagnose · Achsvermessung · Klima · Unfall · Anhänger</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-white/10 group-hover:bg-signal-500 group-hover:text-steel-950 text-white flex items-center justify-center flex-shrink-0 transition">
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </span>
+          </div>
+        </a>
+
+        <!-- Karte 2: Bagger & SANY -->
+        <a href="#bagger-verleih" class="md:col-span-5 group relative rounded-lg overflow-hidden min-h-[210px] flex items-end bg-steel-900 border border-stonebg-300 shadow-sm">
+          <img src="images/baumaschinen.jpg" alt="SANY Minibagger Mietpark Burow" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-steel-950 via-steel-950/60 to-transparent"></div>
+          <div class="relative z-10 p-6 w-full flex items-end justify-between gap-4">
+            <div>
+              <span class="inline-block font-mono text-[10px] uppercase tracking-wider bg-signal-500 text-steel-950 font-bold px-2 py-0.5 rounded mb-2">Baumaschinen & Miete</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white leading-tight">Bagger mieten oder Erdarbeiten?</h3>
+              <p class="text-xs text-stone-300 mt-1">1,8 t & 2,6 t · Mit/ohne Fahrer · SANY Verkauf</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-white/10 group-hover:bg-signal-500 group-hover:text-steel-950 text-white flex items-center justify-center flex-shrink-0 transition">
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </span>
+          </div>
+        </a>
+
+        <!-- Karte 3: Landtechnik & Hydraulik -->
+        <a href="#landtechnik" class="md:col-span-5 group relative rounded-lg overflow-hidden min-h-[195px] flex items-end bg-steel-900 border border-stonebg-300 shadow-sm">
+          <img src="images/bfl-werkstatt.jpg" alt="Landtechnik und John Deere Service" class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-steel-950 via-steel-950/65 to-transparent"></div>
+          <div class="relative z-10 p-6 w-full flex items-end justify-between gap-4">
+            <div>
+              <span class="inline-block font-mono text-[10px] uppercase tracking-wider bg-field-600 text-white px-2 py-0.5 rounded mb-2">Agrar & Sofort-Service</span>
+              <h3 class="font-display text-2xl font-bold uppercase text-white leading-tight">Schlepper oder Hydraulikschlauch defekt?</h3>
+              <p class="text-xs text-stone-300 mt-1">John Deere · 24/7 Ernte-Notdienst · Sofort-Verpressung</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-white/10 group-hover:bg-signal-500 group-hover:text-steel-950 text-white flex items-center justify-center flex-shrink-0 transition">
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </span>
+          </div>
+        </a>
+
+        <!-- Karte 4: Garten, Forst & Schleiferei (breit) -->
+        <a href="#gartengeraete" class="md:col-span-7 group relative rounded-lg overflow-hidden min-h-[195px] flex items-end bg-steel-900 border border-stonebg-300 shadow-sm">
+          <img src="images/angebot-maehroboter.jpg" alt="Kress Mähroboter und Gartentechnik" class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-steel-950 via-steel-950/60 to-transparent"></div>
+          <div class="relative z-10 p-6 w-full flex items-end justify-between gap-4">
+            <div>
+              <span class="inline-block font-mono text-[10px] uppercase tracking-wider bg-emerald-600 text-white px-2 py-0.5 rounded mb-2">Garten, Forst & Schleiferei</span>
+              <h3 class="font-display text-2xl font-bold uppercase text-white leading-tight">Mähroboter, Kettensäge oder Messer stumpf?</h3>
+              <p class="text-xs text-stone-300 mt-1">Kress RTK · Solo · Herkules · Kettensägen · Messer- & Kettenschliff</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-white/10 group-hover:bg-signal-500 group-hover:text-steel-950 text-white flex items-center justify-center flex-shrink-0 transition">
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / AKTUELLE ANGEBOTE & HIGHLIGHTS -->
+  <section id="angebote" class="py-16 bg-white border-b border-stonebg-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-5 border-b border-stonebg-200">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-signal-600">01 / Aktuell vor Ort in Burow</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-steel-950 mt-1">Angebote & Maschinen-Highlights</h2>
+        </div>
+        <p class="text-sm text-steel-600 max-w-md">
+          Direkt bei uns im Fachhandel: einsatzbereit übergeben, persönlich erklärt und durch unsere eigene Werkstatt betreut.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Angebot 1: Kettensägen -->
+        <article class="bg-stonebg-50 rounded-lg overflow-hidden border border-stonebg-300 hover:border-steel-950 transition flex flex-col justify-between group">
+          <div>
+            <div class="h-56 overflow-hidden relative bg-steel-900">
+              <img src="images/angebot-kettensaege.jpg" alt="Profi-Kettensägen Shindaiwa und ECHO" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 bg-steel-950/90 text-signal-400 font-mono text-[11px] font-bold px-2.5 py-1 rounded uppercase">Forst & Holzzeit</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-2xl font-bold uppercase text-steel-950 mb-2">Kettensägen – Jetzt bei uns!</h3>
+              <p class="text-sm text-steel-700 leading-relaxed">
+                <strong>Die Holzzeit kann kommen, wir helfen aus.</strong> Robuste Profi-Kettensägen (u. a. Shindaiwa, ECHO & Solo) für Brennholz und Forsteinsatz – inkl. Einweisung und hauseigenem Kettenschärf-Service.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a href="tel:03965257872" class="w-full inline-flex items-center justify-center bg-steel-950 hover:bg-signal-500 hover:text-steel-950 text-white font-bold text-xs uppercase tracking-wider py-3 rounded-md transition">
+              <i data-lucide="phone" class="w-3.5 h-3.5 mr-2"></i> Angebot anfragen
+            </a>
+          </div>
+        </article>
+
+        <!-- Angebot 2: SANY Radlader SW 405 -->
+        <article class="bg-stonebg-50 rounded-lg overflow-hidden border border-stonebg-300 hover:border-steel-950 transition flex flex-col justify-between group">
+          <div>
+            <div class="h-56 overflow-hidden relative bg-steel-900">
+              <img src="images/angebot-sany-radlader.jpg" alt="SANY Radlader SW 405" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 bg-red-600 text-white font-mono text-[11px] font-bold px-2.5 py-1 rounded uppercase">5 Jahre / 10.000 Std. Garantie</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display text-2xl font-bold uppercase text-steel-950">SANY Radlader SW 405</h3>
+                <img src="images/sany-logo.jpg" alt="SANY Logo" class="h-5 object-contain">
+              </div>
+              <p class="text-sm text-steel-700 leading-relaxed">
+                <strong>Der neue SANY Radlader SW 405!</strong> Alle Infos, technischen Daten und Beratung direkt bei uns in Burow. Maximale Wirtschaftlichkeit mit voller SANY-Werksgarantie.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a href="#bagger-verleih" class="w-full inline-flex items-center justify-center bg-steel-950 hover:bg-signal-500 hover:text-steel-950 text-white font-bold text-xs uppercase tracking-wider py-3 rounded-md transition">
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 mr-2"></i> Zu SANY Baumaschinen
+            </a>
+          </div>
+        </article>
+
+        <!-- Angebot 3: Kress Mission Mähroboter -->
+        <article class="bg-stonebg-50 rounded-lg overflow-hidden border border-stonebg-300 hover:border-steel-950 transition flex flex-col justify-between group">
+          <div>
+            <div class="h-56 overflow-hidden relative bg-steel-900">
+              <img src="images/angebot-maehroboter.jpg" alt="Kress Mission Mähroboter" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 left-3 bg-field-600 text-white font-mono text-[11px] font-bold px-2.5 py-1 rounded uppercase">Rasen-Robotik</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-2xl font-bold uppercase text-steel-950 mb-2">Kress Mission Mähroboter</h3>
+              <p class="text-sm text-steel-700 leading-relaxed">
+                <strong>Störungsfreies Mähen durch patentierte Innovationen!</strong> Wir beraten Sie persönlich zu Kress Mission & kabellosen RTK-Modellen und übernehmen den unkomplizierten Aufbau.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a href="#gartengeraete" class="w-full inline-flex items-center justify-center bg-steel-950 hover:bg-field-600 text-white font-bold text-xs uppercase tracking-wider py-3 rounded-md transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 mr-2"></i> Beratung & Aufbau anfragen
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / KFZ-MEISTERWERKSTATT -->
+  <section id="kfz-werkstatt" class="py-16 bg-stonebg-100 border-b border-stonebg-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pb-5 border-b border-stonebg-300">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-bflblue-600">02 / Kfz-Meisterwerkstatt · Alle Fabrikate</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-steel-950 mt-1">Pkw, Transporter & Anhänger</h2>
+          <p class="text-sm sm:text-base text-steel-700 mt-2">
+            Handwerkliche Präzision unter Werkstattleitung von <strong>Markus Klein</strong> – transparente Absprachen, moderne Diagnosetechnik und faire Preise nach Herstellervorgaben.
+          </p>
+        </div>
+
+        <!-- HU / AU Typenschild -->
+        <div class="bg-steel-950 text-white rounded-md p-4 border-l-4 border-signal-400 flex items-center gap-4 flex-shrink-0">
+          <i data-lucide="badge-check" class="w-8 h-8 text-signal-400 flex-shrink-0"></i>
+          <div>
+            <span class="block font-mono text-[10px] uppercase tracking-widest text-stone-400">Hauptuntersuchung (HU & AU)</span>
+            <span class="block font-display text-2xl font-bold uppercase tracking-tight leading-tight">Montag & Donnerstag</span>
+            <span class="block text-[11px] text-stone-300">nach Vereinbarung inkl. Vorab-Durchsicht</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Leistungen mit echten Fotos -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+        <div class="bg-white rounded-lg overflow-hidden border border-stonebg-300 hover:border-bflblue-600 transition group">
+          <div class="h-36 overflow-hidden bg-steel-900">
+            <img src="images/service-inspektion.jpg" alt="Inspektion und Ölwechsel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-xl font-bold uppercase text-steel-950 mb-1.5">Inspektion & Ölwechsel</h3>
+            <p class="text-xs text-steel-700 leading-relaxed">Kleine & große Inspektion nach Herstellervorgaben inkl. flexibler Intervalle sowie Bremsen- und Fahrwerksservice in Erstausrüsterqualität.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg overflow-hidden border border-stonebg-300 hover:border-bflblue-600 transition group">
+          <div class="h-36 overflow-hidden bg-steel-900">
+            <img src="images/service-diagnose.jpg" alt="Fahrzeugdiagnose" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-xl font-bold uppercase text-steel-950 mb-1.5">Fahrzeugdiagnose & Elektronik</h3>
+            <p class="text-xs text-steel-700 leading-relaxed">Auslesen des Fehlerspeichers mit moderner Prüfsoftware für alle Fabrikate – für zielgenaue Fehlerbehebung statt Teiletausch auf Verdacht.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg overflow-hidden border border-stonebg-300 hover:border-bflblue-600 transition group">
+          <div class="h-36 overflow-hidden bg-steel-900">
+            <img src="images/service-achsvermessung.jpg" alt="Achsvermessung" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-xl font-bold uppercase text-steel-950 mb-1.5">Achsvermessung</h3>
+            <p class="text-xs text-steel-700 leading-relaxed">Präzise Fahrwerks-Feinjustierung nach Herstellerdaten: perfekter Geradeauslauf, weniger Kraftstoffverbrauch und gleichmäßiger Reifenverschleiß.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg overflow-hidden border border-stonebg-300 hover:border-bflblue-600 transition group">
+          <div class="h-36 overflow-hidden bg-steel-900">
+            <img src="images/service-klima.jpg" alt="Klimaservice" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-xl font-bold uppercase text-steel-950 mb-1.5">Klimaservice</h3>
+            <p class="text-xs text-steel-700 leading-relaxed">Jährliche Wartung, Dichtheitsprüfung, Desinfektion gegen Bakterien & Gerüche sowie Befüllung mit R134a & R1234yf.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg overflow-hidden border border-stonebg-300 hover:border-bflblue-600 transition group">
+          <div class="h-36 overflow-hidden bg-steel-900">
+            <img src="images/service-unfall.jpg" alt="Unfallservice und Abschleppen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-xl font-bold uppercase text-steel-950 mb-1.5">Unfallservice & Abschleppen</h3>
+            <p class="text-xs text-steel-700 leading-relaxed">Abschleppdienst vom Unfallort, Schadensanalyse, nachvollziehbare Versicherungsdokumentation und <strong>Ersatzfahrzeug</strong> während der Reparatur.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg overflow-hidden border border-stonebg-300 hover:border-bflblue-600 transition group">
+          <div class="h-36 overflow-hidden bg-steel-900">
+            <img src="images/service-reifen.jpg" alt="Reifenservice Pkw Transporter Agrar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-xl font-bold uppercase text-steel-950 mb-1.5">Reifenservice (Pkw · Transporter · Agrar)</h3>
+            <p class="text-xs text-steel-700 leading-relaxed"><strong>Wechseln, Wuchten, Waschen & Einlagern</strong>, fachgerechte Vulkanisation, Neureifen zu tagesaktuellen Bestpreisen & Altreifen-Entsorgung.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anhänger-Banner -->
+      <div class="bg-white rounded-lg p-6 sm:p-8 border border-stonebg-300 border-l-4 border-l-bflblue-600 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-3xl">
+          <span class="font-mono text-[11px] font-bold uppercase text-bflblue-600">Nutzfahrzeuge & Anhänger</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-steel-950 mt-0.5">Anhängerreparatur, Anhänger-HU & Individuelle Umbauten</h3>
+          <p class="text-sm text-steel-700 mt-1.5 leading-relaxed">
+            Instandsetzung aller Anhängerfabrikate: Bremsen, Leuchten & Scheinwerfer, Kotflügel, Reifen und Rahmen. Inkl. Vorabprüfung für die zweijährliche HU, Kostenvoranschlag sowie normgerechter Um- und Anbauten nach Ihren Anforderungen.
+          </p>
+        </div>
+        <a href="tel:03965257872" class="inline-flex items-center bg-steel-950 hover:bg-bflblue-600 text-white font-bold text-xs uppercase tracking-wider px-5 py-3.5 rounded-md transition whitespace-nowrap flex-shrink-0">
+          <i data-lucide="calendar" class="w-4 h-4 mr-2 text-signal-400"></i> Werkstatt-Termin: 03965 257872
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / LANDTECHNIK & AGRAR-SERVICE -->
+  <section id="landtechnik" class="py-16 bg-steel-900 text-white border-b border-steel-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <div class="rounded-lg overflow-hidden border border-steel-700 shadow-xl">
+            <img src="images/bfl-werkstatt.jpg" alt="BFL Burow Landtechnik und John Deere Schlepper" class="w-full h-72 object-cover">
+            <div class="bg-steel-950 px-4 py-3 flex items-center justify-between font-mono text-[11px]">
+              <span class="text-stone-300">SELTZER STR. 4 · BUROW</span>
+              <span class="text-emerald-400 font-bold">JOHN DEERE & ALLE MARKEN</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-emerald-400">03 / Landtechnik & Agrar-Werkstatt</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase leading-none">
+            John Deere Service &<br><span class="text-signal-400">24/7 Ernte-Notdienst</span>
+          </h2>
+          <p class="text-stone-300 text-base leading-relaxed">
+            Wartungen und Kundendienste an Ihrem <strong>John Deere Schlepper</strong> sowie fachgerechte Reparaturen <strong>aller anderen Landtechnik-Fabrikate</strong>. Durch unser großes Waren- und Ersatzteillager stehen viele Teile sofort bereit – damit Ihre Maschinen ohne lange Standzeiten weiterlaufen.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-steel-950/80 p-4 rounded-md border border-steel-700">
+              <span class="font-mono text-xs font-bold text-signal-400 uppercase block mb-1">Ernte-Notdienst</span>
+              <p class="text-xs text-stone-300 leading-relaxed">Während der Ernte sind wir telefonisch rund um die Uhr für Sie erreichbar.</p>
+            </div>
+            <div class="bg-steel-950/80 p-4 rounded-md border border-steel-700">
+              <span class="font-mono text-xs font-bold text-emerald-400 uppercase block mb-1">Bestellservice bis 20:00 Uhr</span>
+              <p class="text-xs text-stone-300 leading-relaxed">Durch unsere John Deere Kooperation geben wir Ersatzteilbestellungen täglich bis 20:00 Uhr auf.</p>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <span class="block font-mono text-[11px] uppercase text-stone-400 mb-2">Partner & starke Marken:</span>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://www.deere.de" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded bg-steel-800 hover:bg-field-600 border border-steel-700 text-xs font-bold transition">John Deere</a>
+              <a href="https://www.lemken.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded bg-steel-800 hover:bg-bflblue-600 border border-steel-700 text-xs font-bold transition">LEMKEN</a>
+              <a href="https://www.lely.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded bg-steel-800 hover:bg-red-700 border border-steel-700 text-xs font-bold transition">Lely</a>
+              <a href="https://www.hawart-landtechnik.de" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded bg-steel-800 hover:bg-steel-700 border border-steel-700 text-xs font-bold transition">Hawart Landtechnik</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / BAUMASCHINEN: VERKAUF, VERMIETUNG & BAGGERARBEITEN -->
+  <section id="bagger-verleih" class="py-16 bg-white border-b border-stonebg-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-5 border-b border-stonebg-200">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-signal-600">04 / Baumaschinen & Erdarbeiten</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-steel-950 mt-1">Baggerarbeiten, Mietpark & SANY Verkauf</h2>
+        </div>
+        <p class="text-sm text-steel-600 max-w-md">
+          Mit erfahrenem Fahrer für Ihr Projekt, als gepflegtes Mietgerät für Selbermacher oder fabrikneu von SANY.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <!-- Baggerarbeiten mit Fahrer -->
+        <div class="bg-stonebg-50 rounded-lg p-7 border border-stonebg-300 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase text-signal-600">Dienstleistung mit Fahrer</span>
+            <h3 class="font-display text-3xl font-bold uppercase text-steel-950 mt-1 mb-3">1. Baggerarbeiten aus einer Hand</h3>
+            <p class="text-sm text-steel-700 leading-relaxed mb-4">
+              Sie möchten die Erdarbeiten sauber und termintreu erledigt wissen? Wir kommen mit der passenden Maschine und erfahrenem Fahrer direkt zu Ihnen:
+            </p>
+            <ul class="text-sm text-steel-800 space-y-2.5">
+              <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2.5 text-signal-600 flex-shrink-0"></i> Aushub für Fundamente, Terrassen & Poolanlagen</li>
+              <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2.5 text-signal-600 flex-shrink-0"></i> Gräben für Rohre, Kabel, Entwässerung & Zuleitungen</li>
+              <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2.5 text-signal-600 flex-shrink-0"></i> Wurzelrodung & Geländemodellierung</li>
+              <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2.5 text-signal-600 flex-shrink-0"></i> Planierarbeiten & Schottereinbau</li>
+            </ul>
+          </div>
+          <div class="pt-6 mt-6 border-t border-stonebg-200">
+            <a href="tel:03965257872" class="inline-flex items-center font-bold text-xs uppercase tracking-wider text-steel-950 hover:text-bflblue-600 transition">
+              Bagger-Einsatz besprechen <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mietpark -->
+        <div class="bg-stonebg-50 rounded-lg overflow-hidden border border-stonebg-300 flex flex-col justify-between">
+          <div>
+            <div class="h-44 overflow-hidden relative bg-steel-900">
+              <img src="images/baumaschinen.jpg" alt="SANY Minibagger Mietpark BFL Burow" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 bg-steel-950/90 text-signal-400 font-mono text-[11px] font-bold px-2.5 py-1 rounded uppercase">Mietpark Burow</span>
+            </div>
+            <div class="p-7">
+              <span class="font-mono text-xs font-bold uppercase text-field-600">Für Selbstfahrer</span>
+              <h3 class="font-display text-3xl font-bold uppercase text-steel-950 mt-1 mb-3">2. Baumaschinenvermietung</h3>
+              <p class="text-sm text-steel-700 leading-relaxed mb-4">
+                <strong>Minibagger von 1,8 t und 2,6 t</strong> kurzfristig nach Absprache mietbar – weitere Größen auf Anfrage mit Vorlaufzeit:
+              </p>
+              <ul class="text-xs sm:text-sm text-steel-800 space-y-2">
+                <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-field-600 flex-shrink-0"></i> <strong>Minibagger 1,8 t & 2,6 t</strong> (Graben- & Tieflöffel)</li>
+                <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-field-600 flex-shrink-0"></i> <strong>Kompaktradlader</strong> (Erdbewegung & Hofarbeiten)</li>
+                <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-field-600 flex-shrink-0"></i> <strong>Hubsteiger / Arbeitsbühne (12 m)</strong></li>
+                <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-field-600 flex-shrink-0"></i> <strong>Profi-Holzhäcksler</strong> (bis 12 cm Ø)</li>
+                <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-field-600 flex-shrink-0"></i> <strong>Rüttelplatten (100 kg & 200 kg)</strong> & Maschinentransporter</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-7 pb-6">
+            <a href="tel:03965257872" class="inline-flex items-center font-bold text-xs uppercase tracking-wider text-field-700 hover:text-steel-950 transition">
+              Verfügbarkeit prüfen & reservieren <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SANY Verkauf Banner -->
+      <div class="bg-steel-950 text-white rounded-lg overflow-hidden border border-steel-800">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-7 p-7 sm:p-10 space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="bg-white px-3 py-1.5 rounded">
+                <img src="images/sany-logo.jpg" alt="SANY Logo" class="h-5 object-contain">
+              </div>
+              <span class="bg-signal-500 text-steel-950 font-mono text-[11px] font-bold px-3 py-1 rounded uppercase">
+                5 Jahre oder 10.000 Std. Garantie
+              </span>
+            </div>
+            <h3 class="font-display text-3xl sm:text-4xl font-extrabold uppercase">3. SANY Baumaschinen-Verkauf</h3>
+            <p class="text-sm sm:text-base text-stone-300 leading-relaxed">
+              Sicherheit, Komfort und Ergonomie kombiniert mit modernster Technik und höchster Wirtschaftlichkeit. Ob der neue <strong>SANY Radlader SW 405</strong> oder kompakte Bagger – wir beraten Sie umfassend und betreuen Ihre Maschine langfristig in unserer Werkstatt.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="tel:03965257872" class="inline-flex items-center bg-signal-500 hover:bg-signal-400 text-steel-950 font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-md transition">
+                <i data-lucide="phone-call" class="w-4 h-4 mr-2"></i> SANY Beratung anfragen
+              </a>
+              <a href="https://wa.me/491717235230" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-steel-800 hover:bg-steel-700 text-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-md border border-steel-700 transition">
+                <i data-lucide="message-circle" class="w-4 h-4 mr-2 text-emerald-400"></i> Per WhatsApp anfragen
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-5 h-64 lg:h-full">
+            <img src="images/angebot-sany-radlader.jpg" alt="SANY Radlader SW 405" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / GARTENTECHNIK FACHHANDEL -->
+  <section id="gartengeraete" class="py-16 bg-stonebg-100 border-b border-stonebg-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-5 border-b border-stonebg-300">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-field-600">05 / Autorisierter Fachhandel</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-steel-950 mt-1">Gartentechnik: Kress · Solo · Herkules</h2>
+        </div>
+        <p class="text-sm text-steel-600 max-w-md">
+          Keine Wegwerf-Baumarktware: Verkauf, Einweisung, Zubehör und werkstatteigener Kundendienst direkt in Burow.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Kress -->
+        <div class="bg-white rounded-lg overflow-hidden border border-stonebg-300 hover:border-field-600 transition flex flex-col justify-between group">
+          <div>
+            <div class="h-52 overflow-hidden relative bg-steel-900">
+              <img src="Kress.jpg" alt="Kress Mähroboter und Akkusysteme" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <span class="absolute top-3 left-3 bg-steel-950/90 text-white font-mono text-[10px] font-bold px-2.5 py-1 rounded uppercase">Kress Robotik & 60V</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-2xl font-bold uppercase text-steel-950 mb-2">Kress Mähroboter & Akkus</h3>
+              <p class="text-xs sm:text-sm text-steel-700 leading-relaxed mb-4">
+                Kabellose RTK-Mähroboter ohne Begrenzungsdraht sowie extrem langlebige 60V-Akkusysteme für Privatgärten und Großflächen.
+              </p>
+              <ul class="text-xs text-steel-700 space-y-1.5">
+                <li class="flex items-center"><i data-lucide="check" class="w-3.5 h-3.5 mr-2 text-field-600"></i> Kress Mission & RTK-Robotermäher</li>
+                <li class="flex items-center"><i data-lucide="check" class="w-3.5 h-3.5 mr-2 text-field-600"></i> Akku-Trimmer, Laubbläser & Heckenscheren</li>
+                <li class="flex items-center"><i data-lucide="check" class="w-3.5 h-3.5 mr-2 text-field-600"></i> Vor-Ort-Installation & Winterservice</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="tel:03965257872" class="w-full inline-flex items-center justify-center bg-steel-950 hover:bg-field-600 text-white text-xs font-bold uppercase tracking-wider py-3 rounded-md transition">
+              Kress-Beratung anfragen
+            </a>
+          </div>
+        </div>
+
+        <!-- Solo -->
+        <div class="bg-white rounded-lg overflow-hidden border border-stonebg-300 hover:border-red-600 transition flex flex-col justify-between group">
+          <div>
+            <div class="h-52 overflow-hidden relative bg-steel-900">
+              <img src="solo.jpg" alt="Solo by AL-KO Motorgartengeräte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <span class="absolute top-3 left-3 bg-red-700 text-white font-mono text-[10px] font-bold px-2.5 py-1 rounded uppercase">Solo by AL-KO</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-2xl font-bold uppercase text-steel-950 mb-2">Solo Motorgartengeräte</h3>
+              <p class="text-xs sm:text-sm text-steel-700 leading-relaxed mb-4">
+                Traditionelle deutsche Ingenieurskunst für Garten, Forst und Landwirtschaft – robust, wartungsfreundlich und langlebig.
+              </p>
+              <ul class="text-xs text-steel-700 space-y-1.5">
+                <li class="flex items-center"><i data-lucide="check" class="w-3.5 h-3.5 mr-2 text-red-600"></i> Benzin- & Akku-Kettensägen</li>
+                <li class="flex items-center"><i data-lucide="check" class="w-3.5 h-3.5 mr-2 text-red-600"></i> Benzin-Rasenmäher & Aufsitzmäher</li>
+                <li class="flex items-center"><i data-lucide="check" class="w-3.5 h-3.5 mr-2 text-red-600"></i> Profi-Druckspritzen & Pflanzenschutz</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="tel:03965257872" class="w-full inline-flex items-center justify-center bg-steel-950 hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider py-3 rounded-md transition">
+              Solo-Geräte anfragen
+            </a>
+          </div>
+        </div>
+
+        <!-- Herkules -->
+        <div class="bg-white rounded-lg overflow-hidden border border-stonebg-300 hover:border-bflblue-600 transition flex flex-col justify-between group">
+          <div>
+            <div class="h-52 overflow-hidden relative bg-steel-900">
+              <img src="Herkules.jpg" alt="Herkules Motorgeräte Gestrüppmäher" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <span class="absolute top-3 left-3 bg-bflblue-700 text-white font-mono text-[10px] font-bold px-2.5 py-1 rounded uppercase">Herkules Motorgeräte</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-2xl font-bold uppercase text-steel-950 mb-2">Herkules Kraftpakete</h3>
+              <p class="text-xs sm:text-sm text-steel-700 leading-relaxed mb-4">
+                Spezialist für anspruchsvolles Gelände, Gestrüpp, Hanglagen und Großflächen – perfekt für Landwirte, Kommunen und große Grundstücke.
+              </p>
+              <ul class="text-xs text-steel-700 space-y-1.5">
+                <li class="flex items-center"><i data-lucide="check" class="w-3.5 h-3.5 mr-2 text-bflblue-600"></i> Hochgras- & Gestrüppmäher</li>
+                <li class="flex items-center"><i data-lucide="check" class="w-3.5 h-3.5 mr-2 text-bflblue-600"></i> Allrad-Aufsitzmäher & Schredder</li>
+                <li class="flex items-center"><i data-lucide="check" class="w-3.5 h-3.5 mr-2 text-bflblue-600"></i> Ersatzteile, Service & Schleifdienst im Haus</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <a href="tel:03965257872" class="w-full inline-flex items-center justify-center bg-steel-950 hover:bg-bflblue-600 text-white text-xs font-bold uppercase tracking-wider py-3 rounded-md transition">
+              Herkules-Geräte anfragen
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / SCHLEIFEREI & HYDRAULIK-SOFORTSERVICE -->
+  <section id="services" class="py-16 bg-white border-b border-stonebg-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 pb-5 border-b border-stonebg-200">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-bflblue-600">06 / Spezial-Services vor Ort</span>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-steel-950 mt-1">Schleiferei & Hydraulik-Sofortdienst</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-stonebg-50 rounded-lg p-7 border border-stonebg-300 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase text-bflblue-600">Präzisions-Schliff</span>
+            <i data-lucide="scissors" class="w-6 h-6 text-bflblue-600"></i>
+          </div>
+          <h3 class="font-display text-3xl font-bold uppercase text-steel-950">Schleiferei für Messer & Scheren</h3>
+          <p class="text-sm text-steel-700 leading-relaxed">
+            Stumpfe Klingen reißen statt zu schneiden. Bringen Sie Ihr Schneidwerkzeug einfach bei uns in Burow vorbei:
+          </p>
+          <ul class="text-sm text-steel-800 space-y-2">
+            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2.5 text-bflblue-600 flex-shrink-0"></i> <strong>Rasenmähermesser:</strong> Schärfen & präzises Auswuchten</li>
+            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2.5 text-bflblue-600 flex-shrink-0"></i> <strong>Sägeketten:</strong> Schärfen auf Profi-Schleifautomaten</li>
+            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2.5 text-bflblue-600 flex-shrink-0"></i> <strong>Hecken- & Astscheren:</strong> Schärfen, Entgraten & Einstellen</li>
+            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2.5 text-bflblue-600 flex-shrink-0"></i> <strong>Kreissägeblätter:</strong> CV- und Hartmetall-Blätter</li>
+            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2.5 text-bflblue-600 flex-shrink-0"></i> <strong>Küchen- & Arbeitsmesser:</strong> Grund- und Feinschliff</li>
+          </ul>
+        </div>
+
+        <div class="bg-stonebg-50 rounded-lg p-7 border border-stonebg-300 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold uppercase text-signal-600">Ohne Standzeit</span>
+            <i data-lucide="gauge" class="w-6 h-6 text-signal-600"></i>
+          </div>
+          <h3 class="font-display text-3xl font-bold uppercase text-steel-950">Hydraulik-Sofortservice</h3>
+          <p class="text-sm text-steel-700 leading-relaxed">
+            Ein geplatzter Schlauch legt Traktor, Bagger oder Ladekran lahm. Wir verpressen passgenau direkt in unserer Werkstatt:
+          </p>
+          <ul class="text-sm text-steel-800 space-y-2">
+            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2.5 text-signal-600 flex-shrink-0"></i> <strong>Sofort-Verpressung:</strong> Bis 2- und 4-Lagen-Hochdruckschläuche</li>
+            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2.5 text-signal-600 flex-shrink-0"></i> <strong>Armaturen & Anschlüsse:</strong> Metrische & zöllige Gewinde auf Lager</li>
+            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2.5 text-signal-600 flex-shrink-0"></i> <strong>Hydrauliköle & Dichtsätze:</strong> HLP 46, Zylinderdichtungen, Kupplungen</li>
+            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2.5 text-signal-600 flex-shrink-0"></i> <strong>Ernte-Notdienst:</strong> Schnelle Hilfe zur Vermeidung von Standzeiten</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 / KONTAKT & ANFAHRT -->
+  <section id="kontakt" class="py-16 bg-stonebg-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 pb-5 border-b border-stonebg-300">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-bflblue-600">07 / Standort Burow an der B96</span>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-steel-950 mt-1">Kontakt, Öffnungszeiten & Anfahrt</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 bg-white rounded-lg p-7 border border-stonebg-300 shadow-sm space-y-6">
+          <div class="flex items-center gap-4 pb-4 border-b border-stonebg-200">
+            <div class="w-16 h-16 rounded-md border border-stonebg-300 bg-white p-1.5 flex items-center justify-center flex-shrink-0">
+              <img src="images/bfl-logo.jpg" alt="BFL Burow Logo" class="max-w-full max-h-full object-contain">
+            </div>
+            <div>
+              <h3 class="font-display text-2xl font-bold uppercase text-steel-950 leading-tight">BFL Burower Fahrzeug- und Landtechnik GmbH</h3>
+              <span class="text-xs font-mono text-field-700 block mt-1">GF: Otto Günther · Werkstattleitung: Markus Klein</span>
+            </div>
+          </div>
+
+          <div class="space-y-4 text-sm text-steel-800">
+            <div class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-bflblue-600 flex-shrink-0 mt-0.5"></i>
+              <div>
+                <strong>Adresse:</strong><br>
+                Seltzer Straße 4 · 17089 Burow
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="phone" class="w-5 h-5 text-bflblue-600 flex-shrink-0 mt-0.5"></i>
+              <div>
+                <strong>Telefon Werkstatt:</strong><br>
+                <a href="tel:03965257872" class="font-mono font-bold text-steel-950 hover:text-bflblue-600">03965 257872</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="message-circle" class="w-5 h-5 text-field-600 flex-shrink-0 mt-0.5"></i>
+              <div>
+                <strong>Mobil / WhatsApp (Otto Günther):</strong><br>
+                <a href="https://wa.me/491717235230" target="_blank" rel="noopener noreferrer" class="font-mono font-bold text-field-700 hover:underline">0171 7235230 (WhatsApp öffnen)</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="clock" class="w-5 h-5 text-bflblue-600 flex-shrink-0 mt-0.5"></i>
+              <div>
+                <strong>Werkstatt-Öffnungszeiten:</strong><br>
+                Montag – Freitag: 07:00 – 17:00 Uhr<br>
+                Samstag: nach Vereinbarung
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="badge-check" class="w-5 h-5 text-signal-600 flex-shrink-0 mt-0.5"></i>
+              <div>
+                <strong>Hauptuntersuchung (HU & AU):</strong><br>
+                Montag und Donnerstag: nach Vereinbarung
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-stonebg-200 grid grid-cols-2 gap-3">
+            <a href="tel:03965257872" class="bg-field-600 hover:bg-field-700 text-white font-bold text-xs uppercase tracking-wider py-3 rounded-md text-center transition">Jetzt anrufen</a>
+            <a href="https://maps.google.com/?q=Seltzer+Straße+4+17089+Burow" target="_blank" rel="noopener noreferrer" class="bg-steel-950 hover:bg-steel-800 text-white font-bold text-xs uppercase tracking-wider py-3 rounded-md text-center transition">Route planen</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-lg overflow-hidden border border-stonebg-300 shadow-sm flex flex-col justify-between">
+          <div class="px-6 py-4 bg-stonebg-50 border-b border-stonebg-200 flex items-center justify-between font-mono text-xs">
+            <span class="font-bold text-steel-950">STANDORT BUROW (B96)</span>
+            <span class="text-steel-600">10 Min. Altentreptow · 15 Min. Demmin</span>
+          </div>
+          <div class="h-80 lg:h-full min-h-[320px] bg-stonebg-200">
+            <iframe
+              src="https://maps.google.com/maps?q=Seltzer+Stra%C3%9Fe+4,+17089+Burow&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-steel-950 text-stone-400 py-12 border-t border-steel-800 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-steel-800">
+        <div>
+          <span class="font-display text-2xl font-extrabold uppercase text-white tracking-tight">BFL Burow GmbH</span>
+          <p class="mt-1 text-stone-400">Seltzer Straße 4 · 17089 Burow · Tel: 03965 257872</p>
+        </div>
+        <div class="flex flex-wrap gap-5 font-mono uppercase text-[11px]">
+          <a href="#angebote" class="hover:text-white transition">Angebote</a>
+          <a href="#kfz-werkstatt" class="hover:text-white transition">Kfz</a>
+          <a href="#landtechnik" class="hover:text-white transition">Landtechnik</a>
+          <a href="#bagger-verleih" class="hover:text-white transition">Baumaschinen</a>
+          <a href="#gartengeraete" class="hover:text-white transition">Gartentechnik</a>
+          <a href="impressum.html" class="text-signal-400 hover:underline">Impressum</a>
+          <a href="datenschutz.html" class="text-signal-400 hover:underline">Datenschutz</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] text-stone-500">
+        <p>© 2026 BFL Burower Fahrzeug- und Landtechnik GmbH · GF: Otto Günther · Werkstattleitung: Markus Klein</p>
+        <p>Ihr Meisterbetrieb im Raum Altentreptow, Demmin & Neubrandenburg</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS: Lucide, Live-Status, WhatsApp-Direktanfrage, Mobile Menu -->
+  <script>
+    lucide.createIcons();
+
+    // 1. Live-Werkstattstatus & nächster HU-Tag (Mo & Do)
+    (function () {
+      const now = new Date();
+      const day = now.getDay(); // 0=So, 1=Mo, 2=Di, 3=Mi, 4=Do, 5=Fr, 6=Sa
+      const hour = now.getHours();
+      const dotEl = document.getElementById('live-open-dot');
+      const textEl = document.getElementById('live-open-text');
+      const huEl = document.getElementById('next-hu-text');
+
+      if (dotEl && textEl) {
+        const isWeekday = day >= 1 && day <= 5;
+        const isOpen = isWeekday && hour >= 7 && hour < 17;
+        if (isOpen) {
+          dotEl.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse mr-2';
+          textEl.textContent = 'Werkstatt geöffnet bis 17:00 Uhr';
+        } else {
+          dotEl.className = 'w-2 h-2 rounded-full bg-signal-400 mr-2';
+          textEl.textContent = 'Aktuell geschlossen · Mo–Fr 07–17 Uhr · WhatsApp jederzeit';
+        }
+      }
+
+      if (huEl) {
+        if (day === 1 || day === 4) {
+          huEl.textContent = 'HU / AU-Prüftag: Heute (Mo & Do nach Vereinbarung)';
+        } else if (day === 0 || day === 3) {
+          huEl.textContent = 'Nächster HU / AU-Tag: Morgen (nach Vereinbarung)';
+        } else if (day === 2) {
+          huEl.textContent = 'Nächster HU / AU-Tag: Donnerstag (nach Vereinbarung)';
+        } else {
+          huEl.textContent = 'Nächster HU / AU-Tag: Montag (nach Vereinbarung)';
+        }
+      }
+    })();
+
+    // 2. Direktanfrage -> vorausgefüllte WhatsApp-Nachricht
+    (function () {
+      const topicEl = document.getElementById('inquiry-topic');
+      const nameEl = document.getElementById('inquiry-name');
+      const waBtn = document.getElementById('inquiry-whatsapp-btn');
+      if (!topicEl || !nameEl || !waBtn) return;
+
+      function updateWhatsAppLink() {
+        const topic = topicEl.value.trim();
+        const name = nameEl.value.trim();
+        let message = 'Hallo BFL Burow, ich habe eine Anfrage zum Thema: ' + topic + '.';
+        if (name) {
+          message += '\nName / Rückruf: ' + name;
+        }
+        waBtn.href = 'https://wa.me/491717235230?text=' + encodeURIComponent(message);
+      }
+
+      topicEl.addEventListener('change', updateWhatsAppLink);
+      nameEl.addEventListener('input', updateWhatsAppLink);
+      waBtn.addEventListener('click', updateWhatsAppLink);
+      updateWhatsAppLink();
+    })();
+
+    // 3. Mobiles Navigationsmenü
+    (function () {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('mobile-menu-icon-open');
+      const iconClose = document.getElementById('mobile-menu-icon-close');
+      if (!menuBtn || !mobileMenu) return;
+
+      function setMenuOpen(isOpen) {
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        if (iconOpen) iconOpen.classList.toggle('hidden', isOpen);
+        if (iconClose) iconClose.classList.toggle('hidden', !isOpen);
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        menuBtn.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
+      }
+
+      menuBtn.addEventListener('click', function () {
+        setMenuOpen(mobileMenu.classList.contains('hidden'));
+      });
+
+      mobileMenu.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuOpen(false);
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+          setMenuOpen(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
